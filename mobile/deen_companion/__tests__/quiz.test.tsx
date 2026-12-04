@@ -2,9 +2,10 @@ import { fireEvent, screen, waitFor } from 'expo-router/testing-library';
 import { StyleSheet } from 'react-native';
 
 import { quizApi } from '../src/core/quran/quizApi';
-import type { Quiz, QuizQuestion, QuizSummary } from '../src/core/quran/quizTypes';
+import type { Quiz, QuizExplanation, QuizQuestion, QuizSummary } from '../src/core/quran/quizTypes';
 import { parseQuranReference } from '../src/core/quran/quizTypes';
 import { quranApi } from '../src/core/quran/quranApi';
+import { useReaderSettings } from '../src/core/quran/readerSettings';
 import type { ContentSource } from '../src/core/quran/types';
 import { usePreferences } from '../src/core/state/preferences';
 import { tasksApi } from '../src/core/tasks/tasksApi';
@@ -53,6 +54,23 @@ function source(overrides: Partial<ContentSource> = {}): ContentSource {
 
 const opt = (id: string, text: string, isCorrect: boolean | null = null, reference: string | null = null) => ({ id, text, isCorrect, reference });
 
+/** Placeholder explanation in the shape the server sends (approved translation + translator's note). */
+function explain(refs: string[], chosenReference: string | null, language: string): QuizExplanation {
+  return {
+    kind: 'source',
+    ayahs: refs.map((r) => ({
+      reference: r,
+      arabic: `نص اختباري ${r.split(':')[1]}`,
+      translation: `${language} placeholder ${r.split(':')[1]}`,
+      footnotes: r === '2:1' ? `${language} placeholder note` : null,
+    })),
+    chosenReference,
+    reviewedText: null,
+    reviewedBy: null,
+    attribution: 'Translation attribution (test)',
+  };
+}
+
 function questions(submitted: boolean, language = 'en'): QuizQuestion[] {
   const mark = (correct: boolean) => (submitted ? correct : null);
   const ref = (r: string) => (submitted ? r : null);
@@ -72,6 +90,7 @@ function questions(submitted: boolean, language = 'en'): QuizQuestion[] {
       options: [opt('o1', `${language} placeholder 3`, mark(false), ref('2:3')), opt('o2', `${language} placeholder 1`, mark(true), ref('2:1')), opt('o3', `${language} placeholder 2`, mark(false), ref('2:2'))],
       answer: submitted ? { selectedOptionId: 'o1', text: null, isCorrect: false, selfAssessment: null } : null,
       referenceAnswer: null,
+      explanation: submitted ? explain(['2:1'], '2:3', language) : null,
     },
     {
       id: 'q-next',
@@ -88,6 +107,7 @@ function questions(submitted: boolean, language = 'en'): QuizQuestion[] {
       options: [opt('n1', 'نص اختباري 2', mark(true), ref('2:2')), opt('n2', 'نص اختباري 3', mark(false), ref('2:3')), opt('n3', 'نص اختباري 4', mark(false), ref('2:4'))],
       answer: submitted ? { selectedOptionId: 'n1', text: null, isCorrect: true, selfAssessment: null } : null,
       referenceAnswer: null,
+      explanation: submitted ? explain(['2:1', '2:2'], null, language) : null,
     },
     {
       id: 'q-own',
@@ -104,6 +124,7 @@ function questions(submitted: boolean, language = 'en'): QuizQuestion[] {
       options: [],
       answer: submitted ? { selectedOptionId: null, text: 'My placeholder words', isCorrect: null, selfAssessment: null } : null,
       referenceAnswer: submitted ? `${language} placeholder 3` : null,
+      explanation: submitted ? explain(['2:3'], null, language) : null,
     },
     {
       id: 'q-reflect',
@@ -120,6 +141,7 @@ function questions(submitted: boolean, language = 'en'): QuizQuestion[] {
       options: [],
       answer: submitted ? { selectedOptionId: null, text: null, isCorrect: null, selfAssessment: null } : null,
       referenceAnswer: null,
+      explanation: submitted ? explain(['2:1', '2:2', '2:3'], null, language) : null,
     },
   ];
 }
@@ -177,6 +199,7 @@ function task(overrides: Partial<DailyTask> = {}): DailyTask {
 
 beforeEach(async () => {
   await resetApp();
+  useReaderSettings.setState({ translationLanguages: null });
 });
 
 describe('reference parsing', () => {
@@ -297,8 +320,79 @@ describe('choosing a range', () => {
     expect(await screen.findByTestId('quiz-range')).toHaveTextContent('2:2–3');
     await fireEvent.press(screen.getByTestId('quiz-start'));
 
-    await waitFor(() => expect(quiz.create).toHaveBeenCalledWith({ surah: 2, fromAyah: 2, toAyah: 3 }));
+    await waitFor(() => expect(quiz.create).toHaveBeenCalledWith({ surah: 2, fromAyah: 2, toAyah: 3, language: 'en' }));
     await waitFor(() => expect(screen).toHavePathname('/quiz/quiz-1'));
+  });
+});
+
+const SURAHS = {
+  text: source(),
+  surahs: [{ number: 2, arabicName: 'سورة اختبار', transliteratedName: 'Test-Surah', englishName: 'The Test', ayahCount: 3, revelationType: 'Medinan' as const, revelationOrder: 87 }],
+};
+
+describe('quiz in Bangla', () => {
+  it('can be started in Bangla from an English app', async () => {
+    jest.mocked(quranApi.getSurahs).mockResolvedValue(SURAHS);
+    quiz.create.mockResolvedValue(makeQuiz({}, 'bn'));
+    quiz.get.mockResolvedValue(makeQuiz({}, 'bn'));
+    await openSignedIn('/quiz/new?surah=2');
+
+    await fireEvent.press(await screen.findByTestId('quiz-language-bn'));
+    await fireEvent.press(screen.getByTestId('quiz-start'));
+
+    await waitFor(() => expect(quiz.create).toHaveBeenCalledWith({ surah: 2, fromAyah: 1, toAyah: 3, language: 'bn' }));
+    const prompt = await screen.findByTestId('quiz-prompt-0');
+    expect(prompt).toHaveTextContent('এই আয়াতের অনুমোদিত অনুবাদ কোনটি?');
+    expect(StyleSheet.flatten(prompt.props.style).fontFamily).toMatch(/^NotoSansBengali_/);
+    expect(screen.getByText('Submit answers')).toBeOnTheScreen(); // app controls stay in the app language
+  });
+
+  it('defaults to the translation chosen in the reader', async () => {
+    useReaderSettings.setState({ translationLanguages: ['bn'] });
+    jest.mocked(quranApi.getSurahs).mockResolvedValue(SURAHS);
+    await openSignedIn('/quiz/new?surah=2');
+
+    expect(await screen.findByTestId('quiz-language-bn')).toBeSelected();
+  });
+});
+
+describe('explanations', () => {
+  it("explain each answer from the approved translation and the translator's notes, in the quiz language", async () => {
+    quiz.get.mockResolvedValue(makeQuiz({ status: 'Submitted' }, 'bn'));
+    await openSignedIn('/quiz/quiz-1');
+
+    const meaning = await screen.findByTestId('quiz-q0-explanation');
+    expect(meaning).toHaveTextContent(/ব্যাখ্যা/);
+    expect(screen.getByTestId('quiz-q0-chosen')).toHaveTextContent('আপনার বেছে নেওয়া উত্তরটি 2:3-এর অনুবাদ।');
+    expect(screen.getByTestId('quiz-q0-explanation-2:1')).toHaveTextContent('bn placeholder 1');
+    expect(screen.getByTestId('quiz-q0-note-2:1')).toHaveTextContent('অনুবাদকের টীকা: bn placeholder note');
+    expect(meaning).toHaveTextContent(/Translation attribution \(test\)/);
+    expect(screen.getByTestId('quiz-q1-explanation')).toHaveTextContent(/bn placeholder 2/);
+    expect(screen.queryByTestId('quiz-q1-chosen')).toBeNull(); // correct choice: nothing to correct
+    expect(screen.getByTestId('quiz-q3-explanation')).toHaveTextContent(/এই আয়াতগুলোর অনুমোদিত অনুবাদ/);
+  });
+
+  it("shows a reviewer's explanation with the reviewer's name for reviewed questions", async () => {
+    const submitted = makeQuiz({ status: 'Submitted' });
+    const first = submitted.questions[0]!;
+    submitted.questions[0] = {
+      ...first,
+      provenance: 'ReviewedBank',
+      explanation: { ...first.explanation!, kind: 'reviewed', reviewedText: 'Placeholder reviewed explanation', reviewedBy: 'Test Reviewer' },
+    };
+    quiz.get.mockResolvedValue(submitted);
+    await openSignedIn('/quiz/quiz-1');
+
+    expect(await screen.findByTestId('quiz-q0-reviewed')).toHaveTextContent('Placeholder reviewed explanation');
+    expect(screen.getByTestId('quiz-q0-explanation')).toHaveTextContent(/Explanation reviewed by Test Reviewer/);
+  });
+
+  it('are not shown before submission', async () => {
+    quiz.get.mockResolvedValue(makeQuiz());
+    await openSignedIn('/quiz/quiz-1');
+
+    await screen.findByTestId('quiz-prompt-0');
+    expect(screen.queryByTestId('quiz-q0-explanation')).toBeNull();
   });
 });
 
@@ -313,7 +407,7 @@ describe('quiz from a task', () => {
     expect(screen.getByText('Read the assigned ayahs, then answer a short quiz.')).toBeOnTheScreen();
     await fireEvent.press(screen.getByTestId('task-take-quiz'));
 
-    await waitFor(() => expect(quiz.create).toHaveBeenCalledWith({ dailyTaskId: 'task-q' }));
+    await waitFor(() => expect(quiz.create).toHaveBeenCalledWith({ dailyTaskId: 'task-q', language: 'en' }));
     await waitFor(() => expect(screen).toHavePathname('/quiz/quiz-1'));
   });
 

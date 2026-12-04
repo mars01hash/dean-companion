@@ -31,6 +31,29 @@ export interface QuizAnswer {
   selfAssessment: SelfAssessment | null;
 }
 
+/** One ayah in an explanation: verbatim Arabic, approved translation and the translator's own notes. */
+export interface ExplanationAyah {
+  reference: string;
+  arabic: string;
+  translation: string;
+  footnotes: string | null;
+}
+
+/**
+ * After submission. Never written by the app or an AI: 'source' = approved
+ * translation + translator's notes (verbatim); 'reviewed' = a qualified
+ * reviewer's explanation (bank questions).
+ */
+export interface QuizExplanation {
+  kind: 'source' | 'reviewed';
+  ayahs: ExplanationAyah[];
+  /** For a wrong choice: the ayah whose text was picked. */
+  chosenReference: string | null;
+  reviewedText: string | null;
+  reviewedBy: string | null;
+  attribution: string;
+}
+
 export interface QuizQuestion {
   id: string;
   position: number;
@@ -47,6 +70,7 @@ export interface QuizQuestion {
   options: QuizOption[];
   answer: QuizAnswer | null;
   referenceAnswer: string | null;
+  explanation: QuizExplanation | null;
 }
 
 export interface QuizScore {
@@ -96,7 +120,11 @@ export interface QuizSummary {
   submittedAtUtc: string | null;
 }
 
-export type CreateQuizInput = { dailyTaskId: string } | { surah: number; fromAyah: number; toAyah: number };
+/** Quiz languages = approved translation languages. */
+export const QUIZ_LANGUAGES = ['bn', 'en'] as const;
+export type QuizLanguage = (typeof QUIZ_LANGUAGES)[number];
+
+export type CreateQuizInput = ({ dailyTaskId: string } | { surah: number; fromAyah: number; toAyah: number }) & { language?: QuizLanguage };
 
 export interface SubmittedAnswer {
   questionId: string;

@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
 import { useQuiz, useSelfAssess, useSubmitQuiz } from '../../core/quran/quizHooks';
-import type { Quiz, QuizOption, QuizQuestion, SelfAssessment } from '../../core/quran/quizTypes';
+import type { Quiz, QuizExplanation, QuizOption, QuizQuestion, SelfAssessment } from '../../core/quran/quizTypes';
 import { scriptForLanguage, type Script } from '../../core/theme/fonts';
 import type { AppLanguage } from '../../core/i18n/languages';
 import { useAppTheme } from '../../core/theme/useAppTheme';
@@ -41,7 +41,7 @@ function ShownAyahs({ question }: { question: QuizQuestion }) {
 function OptionButton(props: { question: QuizQuestion; option: QuizOption; selected: boolean; onPress?: () => void; testID: string }) {
   const { question, option, selected, onPress, testID } = props;
   const theme = useAppTheme();
-  const { t } = useTranslation();
+  const { qt, script } = useQuizText(question.language);
   const reviewed = option.isCorrect !== null;
   const isQuran = question.optionKind === 'quran';
   const border = reviewed && option.isCorrect ? theme.colors.success : selected ? theme.colors.primary : theme.colors.border;
@@ -81,13 +81,13 @@ function OptionButton(props: { question: QuizQuestion; option: QuizOption; selec
           {option.text}
         </AppText>
         {reviewed && option.isCorrect ? (
-          <AppText variant="caption" tone="success" testID={`${testID}-correct`}>
-            {t('quiz.correctOption', { ref: option.reference })}
+          <AppText variant="caption" tone="success" script={script} testID={`${testID}-correct`}>
+            {qt('quiz.correctOption', { ref: option.reference })}
           </AppText>
         ) : null}
         {reviewed && selected ? (
-          <AppText variant="caption" tone="muted">
-            {t('quiz.yourChoice')}
+          <AppText variant="caption" tone="muted" script={script}>
+            {qt('quiz.yourChoice')}
           </AppText>
         ) : null}
       </View>
@@ -95,16 +95,88 @@ function OptionButton(props: { question: QuizQuestion; option: QuizOption; selec
   );
 }
 
+/** Quiz content (questions, explanations) follows the quiz language, which may differ from the app language. */
+function useQuizText(language: string) {
+  const { i18n } = useTranslation();
+  return { qt: i18n.getFixedT(language), script: scriptForLanguage(language as AppLanguage) };
+}
+
 function Prompt({ question, index, total }: { question: QuizQuestion; index: number; total: number }) {
-  const { t } = useTranslation();
+  const { qt, script } = useQuizText(question.language);
   return (
     <View style={{ gap: 4 }}>
-      <AppText variant="caption" tone="muted">
-        {t('quiz.questionOf', { n: index + 1, total })} · {question.reference}
-        {question.provenance === 'ReviewedBank' ? ` · ${t('quiz.reviewedQuestion')}` : ''}
+      <AppText variant="caption" tone="muted" script={script}>
+        {qt('quiz.questionOf', { n: index + 1, total })} · {question.reference}
+        {question.provenance === 'ReviewedBank' ? ` · ${qt('quiz.reviewedQuestion')}` : ''}
       </AppText>
-      <AppText variant="heading" testID={`quiz-prompt-${index}`}>
-        {question.promptText ?? t(`quiz.prompt.${question.promptKey}`)}
+      <AppText variant="heading" testID={`quiz-prompt-${index}`} script={script}>
+        {question.promptText ?? qt(`quiz.prompt.${question.promptKey}`)}
+      </AppText>
+    </View>
+  );
+}
+
+function TranslatorNote({ text, language, testID }: { text: string; language: string; testID?: string }) {
+  const { qt, script } = useQuizText(language);
+  return (
+    <AppText variant="caption" tone="muted" script={script} testID={testID}>
+      {`${qt('quiz.translatorNote')}: ${text}`}
+    </AppText>
+  );
+}
+
+/**
+ * Why the answer is what it is — taken only from the approved translation and
+ * its translator's notes (verbatim), or a reviewer's explanation for reviewed
+ * questions. The app writes no explanation of its own.
+ */
+function Explanation({ question, explanation, index }: { question: QuizQuestion; explanation: QuizExplanation; index: number }) {
+  const theme = useAppTheme();
+  const { qt, script } = useQuizText(question.language);
+  const chosen =
+    explanation.chosenReference === null
+      ? null
+      : question.optionKind === 'quran'
+        ? qt('quiz.chosenAyah', { ref: explanation.chosenReference })
+        : qt('quiz.chosenTranslationOf', { ref: explanation.chosenReference });
+  return (
+    <View testID={`quiz-q${index}-explanation`} style={{ gap: theme.spacing(1), padding: theme.spacing(1.5), borderRadius: theme.radius.sm, backgroundColor: theme.colors.accentSoft }}>
+      <AppText variant="label" script={script}>
+        {question.type === 'PracticalReflection' ? qt('quiz.rangeTranslation') : qt('quiz.explanation')}
+      </AppText>
+      {chosen ? (
+        <AppText script={script} testID={`quiz-q${index}-chosen`}>
+          {chosen}
+        </AppText>
+      ) : null}
+      {explanation.kind === 'reviewed' && explanation.reviewedText ? (
+        <>
+          <AppText script={script} testID={`quiz-q${index}-reviewed`}>
+            {explanation.reviewedText}
+          </AppText>
+          <AppText variant="caption" tone="muted" script={script}>
+            {qt('quiz.reviewedBy', { name: explanation.reviewedBy })}
+          </AppText>
+        </>
+      ) : null}
+      {explanation.ayahs.map((a) => (
+        <View key={a.reference} style={{ gap: 4 }}>
+          <AppText variant="caption" tone="muted">
+            {a.reference}
+          </AppText>
+          {question.type === 'MultipleChoice' || question.type === 'PracticalReflection' ? (
+            <AppText script="quran" align="right" style={{ fontSize: 20, lineHeight: 42, writingDirection: 'rtl' }}>
+              {a.arabic}
+            </AppText>
+          ) : null}
+          <AppText script={script} testID={`quiz-q${index}-explanation-${a.reference}`}>
+            {a.translation}
+          </AppText>
+          {a.footnotes ? <TranslatorNote text={a.footnotes} language={question.language} testID={`quiz-q${index}-note-${a.reference}`} /> : null}
+        </View>
+      ))}
+      <AppText variant="caption" tone="muted" script={script}>
+        {qt('quiz.explanationSource', { attribution: explanation.attribution })}
       </AppText>
     </View>
   );
@@ -244,6 +316,9 @@ function QuizResult({ quiz }: { quiz: Quiz }) {
                   <AppText testID={`quiz-q${index}-reference`} script={scriptForLanguage(q.language as AppLanguage)}>
                     {q.referenceAnswer}
                   </AppText>
+                  {q.explanation?.ayahs[0]?.footnotes ? (
+                    <TranslatorNote text={q.explanation.ayahs[0].footnotes} language={q.language} testID={`quiz-q${index}-note`} />
+                  ) : null}
                   <AppText variant="caption" tone="muted">
                     {t('quiz.selfAssess')}
                   </AppText>
@@ -262,6 +337,7 @@ function QuizResult({ quiz }: { quiz: Quiz }) {
               ) : null}
             </View>
           )}
+          {q.explanation && q.type !== 'ShortAnswer' ? <Explanation question={q} explanation={q.explanation} index={index} /> : null}
         </Card>
       ))}
     </>

@@ -554,3 +554,29 @@ implemented as a resource: `POST /quran/quizzes` (task id or exact range,
 `PUT /quran/quizzes/{id}/answers/{questionId}/self-assessment`. Task
 verification details are returned in `DailyTaskDto.Verification`. The quiz
 language defaults to the translation language rule of D-059.
+
+## D-067 · 2026-12-04 · Accepted (owner request) — Quiz language
+A quiz can be taken in Bangla or English (the approved translation
+languages), independent of the app language. The setup screen offers
+বাংলা / English; the default is the reader's chosen translation, else the
+app language (English for an Arabic UI). The quiz language sets the
+translation used for options and explanations and the language of the
+question text and explanation labels (Bangla text uses the Bangla font); app
+controls stay in the app language. Task quizzes use the same default.
+
+## D-068 · 2026-12-04 · Accepted (owner request) — Explanations without new religious content
+After submission every question has an explanation. It is never written by
+the app or an AI:
+* **Source explanation** (all generated questions): the relevant ayahs with
+  verbatim Arabic, the approved translation and the **translator's own
+  footnotes** (QuranEnc publishes these with the translation; they are the
+  "[১]"/"[2011]" markers), plus, for a wrong choice, which ayah the chosen
+  text belongs to, and the translation's attribution. A reflection shows the
+  approved translation of the whole range.
+* **Reviewed explanation** (bank questions): text written by the qualified
+  reviewer, shown with the reviewer's name. An Approved choice question in
+  the bank must have one (validated; max 2000 characters).
+* Tafsir-based explanations only once an approved Tafsir source exists
+  (D-056); the explanation says so.
+Explanations are hidden until the quiz is submitted. Migration
+`AddQuizExplanation` adds `QuranQuizQuestions.Explanation`.

@@ -373,6 +373,15 @@
     "loadError": "Could not load the quiz.",
     "sources": "Sources",
     "earlier": "Earlier ayah",
-    "later": "Later ayah"
+    "later": "Later ayah",
+    "language": "Quiz language",
+    "languageHint": "Questions, options and explanations use the approved translation in this language.",
+    "explanation": "Explanation",
+    "rangeTranslation": "Approved translation of these ayahs",
+    "chosenTranslationOf": "Your choice is the translation of {{ref}}.",
+    "chosenAyah": "Your choice is ayah {{ref}}.",
+    "translatorNote": "Translator's note",
+    "explanationSource": "From the approved translation: {{attribution}}. Tafsir will be shown only once an approved Tafsir source is added.",
+    "reviewedBy": "Explanation reviewed by {{name}}"
   }
 }

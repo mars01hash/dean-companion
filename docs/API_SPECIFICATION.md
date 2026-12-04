@@ -71,7 +71,7 @@ pass).
 | Quran | `GET /quran/reading-sessions/latest` | 6 | **Implemented** (addition): last reading position; 204 if none |
 | Quran | `POST /quran/quizzes` | 7 | **Implemented** (D-066): `{dailyTaskId}` or `{surah, fromAyah, toAyah}` (1–10 ayahs), optional `language`; 201 new, 200 existing task quiz; 404 no text/translation; 409 task without ayahs or not open |
 | Quran | `GET /quran/quizzes` | 7 | **Implemented**: recent quizzes (newest first) |
-| Quran | `GET /quran/quizzes/{id}` | 7 | **Implemented**: answers, correct options and reference translations only after submission |
+| Quran | `GET /quran/quizzes/{id}` | 7 | **Implemented**: answers, correct options, reference translations and `explanation` (approved translation + translator's notes, or reviewer's text; D-068) only after submission. Quiz `language` bn/en (D-067) |
 | Quran | `POST /quran/quizzes/{id}/submit` | 7 | **Implemented**: once; identical repeat → 200 same result; different → 409; completes a linked task with quiz evidence (D-064) |
 | Quran | `PUT /quran/quizzes/{id}/answers/{questionId}/self-assessment` | 7 | **Implemented**: short answers only, after submission; not scored |
 | Tasks | `GET /tasks/{id}` → `verification` | 7 | **Implemented**: method, quiz score, reading record and self-report as separate fields |

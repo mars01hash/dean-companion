@@ -78,6 +78,10 @@ Bangla/Arabic template text needs native-speaker review.
   named qualified reviewer; currently **empty** (Q3).
 * Written answers are never auto-scored; the user compares them with the
   approved translation.
+* **Explanations** (D-068) are only the approved translation and the
+  translator's own footnotes (verbatim), or a reviewer's explanation with
+  the reviewer's name. The app and AI never write explanations; Tafsir only
+  from an approved Tafsir source.
 * No AI-generated questions. If added later they must use only the assigned
   approved content and pass the same validation.
 

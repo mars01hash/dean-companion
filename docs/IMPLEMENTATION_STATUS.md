@@ -55,6 +55,13 @@ written answers next to the approved translation, self-assessment); quiz
 history (Quran tab → Quizzes); task detail shows assigned ayahs, "Read the
 ayahs", "Take/Open the quiz" and the verification evidence.
 
+**Follow-up (owner request)**: quizzes in **Bangla or English** regardless
+of the app language (D-067), and an **explanation** for every question after
+submission: the approved translation of the relevant ayahs with the
+translator's own notes (verbatim) and which ayah a wrong choice came from, or
+a reviewer's explanation for reviewed questions (D-068). No explanation text
+is written by the app or an AI.
+
 **Bug fix found in E2E (D-065)**: a rate-limited (429) or failed (5xx)
 token refresh signed the user out and deleted the session; now only an
 explicit rejection does, and start-up restore retries.
@@ -78,6 +85,9 @@ explicit rejection does, and start-up restore retries.
   `__tests__/{tasks,session}.test.ts(x)`
 - Docs: DECISIONS (D-060–D-066), API_SPECIFICATION, DATABASE_DESIGN,
   CONTENT_GOVERNANCE (quiz rules, template register), README, IMPLEMENTATION_STATUS
+- Follow-up: migration `*_AddQuizExplanation`; `QuranQuiz.cs`, `QuizBankSeeder.cs`,
+  `QuizContracts.cs`, `QuizEndpoints.cs`; mobile `quizTypes.ts`, `quizHooks.ts`,
+  `QuizScreen.tsx`, `QuizSetupAndHistory.tsx`, `TaskDetailScreen.tsx`, locales; tests
 
 ## Commands Run
 - `dotnet build`; `dotnet ef migrations add AddQuranQuiz`; `dotnet test` (unit, integration)
@@ -89,7 +99,7 @@ explicit rejection does, and start-up restore retries.
 
 ## Test Results
 - **Passed**
-  - Backend unit **152/152** (+54): range parsing, next passage
+  - Backend unit **153/153** (+55; + reviewed-explanation rules): range parsing, next passage
     (continue, surah end, 114 → 1), overlap; generator determinism, question
     types, **every option verbatim and mapped to the quiz verses** (50
     seeds), repeated ayahs never distractors, weak questions skipped,
@@ -102,7 +112,7 @@ explicit rejection does, and start-up restore retries.
     recognition, answer/question mismatches, self-assessment; task passage
     requirement, quiz evidence recorded separately, finished/past tasks;
     bank validation and the shipped bank file.
-  - Backend integration **106/106** (+17): quiz on exact verses with answers
+  - Backend integration **107/107** (+18; + explanations verbatim from the approved Bangla translation and notes): quiz on exact verses with answers
     hidden and verbatim text; stored provenance and versions; correct and
     reproducible score; **duplicate submission (concurrent + retry) →
     same result, different answers → 409**; self-assessment rules; Bangla
@@ -112,7 +122,7 @@ explicit rejection does, and start-up restore retries.
     finished and other users' tasks; next passage from reading position;
     reviewed bank (invalid file refused atomically, versioning, range and
     language filtering).
-  - Mobile **153/153** (+18, two consecutive runs; placeholder content only):
+  - Mobile **158/158** (+23, two consecutive runs; placeholder content only; + Bangla quiz from an English app, reader-language default, explanations, reviewer explanations, hidden before submission):
     quiz taking and submission payload, Quran font, Bangla font, attribution,
     result review and disclaimer, self-assessment, task link, load error,
     range setup, task quiz flow and evidence, history, reference parsing,
@@ -126,6 +136,10 @@ explicit rejection does, and start-up restore retries.
     self-assessment saved; task quiz on assigned 103:1–3 after reading in
     the app → task done, `QuizCompleted|QuizBased`, reading recorded;
     history lists both quizzes; no page errors. Phase 6 E2E still passes.
+    Follow-up E2E: English app, reader set to Bangla → quiz defaults to
+    Bangla, questions in Bangla; after submission 8 explanation
+    translations identical to the reader's approved Bangla text, 4
+    translator notes, "your choice is the translation of …" lines.
     (The E2E used a clearly labelled, Retired fixture template + task in
     the dev DB, removed afterwards.)
 - **Failed:** none outstanding.
@@ -156,7 +170,7 @@ explicit rejection does, and start-up restore retries.
 - D-060 exact assigned passages · D-061 source-derived questions ·
   D-062 reviewed bank · D-063 scoring, duplicates, reproducibility ·
   D-064 quiz-based verification · D-065 session kept on temporary failures ·
-  D-066 quiz API shape
+  D-066 quiz API shape · D-067 quiz language · D-068 explanations
 
 ## Next Step
 - Owner reviews Phase 7 (Quran tab → a surah → "Quiz yourself"; Quizzes list).

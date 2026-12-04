@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { useCreateQuiz } from '../../core/quran/quizHooks';
+import { useCreateQuiz, useDefaultQuizLanguage } from '../../core/quran/quizHooks';
 import { parseQuranReference } from '../../core/quran/quizTypes';
 import { useTask, useTaskAction } from '../../core/tasks/hooks';
 import { isOpen } from '../../core/tasks/types';
@@ -30,6 +30,7 @@ export function TaskDetailScreen() {
   const task = useTask(id);
   const action = useTaskAction();
   const createQuiz = useCreateQuiz();
+  const quizLanguage = useDefaultQuizLanguage();
   const [note, setNote] = useState('');
 
   const header = <ScreenHeader title={task.data?.title ?? t('tasks.title')} backLabel={t('common.back')} onBack={() => router.back()} />;
@@ -64,7 +65,7 @@ export function TaskDetailScreen() {
           ? t('tasks.verificationNone')
           : data.verificationStatus;
   const openQuiz = () =>
-    createQuiz.mutate({ dailyTaskId: data.id }, { onSuccess: (quiz) => router.push({ pathname: '/quiz/[id]', params: { id: quiz.id } }) });
+    createQuiz.mutate({ dailyTaskId: data.id, language: quizLanguage }, { onSuccess: (quiz) => router.push({ pathname: '/quiz/[id]', params: { id: quiz.id } }) });
 
   return (
     <Screen testID="task-detail-screen">

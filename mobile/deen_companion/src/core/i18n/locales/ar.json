@@ -373,6 +373,15 @@
     "loadError": "تعذّر تحميل الاختبار.",
     "sources": "المصادر",
     "earlier": "آية سابقة",
-    "later": "آية لاحقة"
+    "later": "آية لاحقة",
+    "language": "لغة الاختبار",
+    "languageHint": "تُؤخذ الأسئلة والخيارات والشروح من الترجمة المعتمدة بهذه اللغة.",
+    "explanation": "الشرح",
+    "rangeTranslation": "الترجمة المعتمدة لهذه الآيات",
+    "chosenTranslationOf": "اختيارك هو ترجمة الآية {{ref}}.",
+    "chosenAyah": "اختيارك هو الآية {{ref}}.",
+    "translatorNote": "حاشية المترجم",
+    "explanationSource": "من الترجمة المعتمدة: {{attribution}}. لن يُعرض التفسير إلا بعد إضافة مصدر تفسير معتمد.",
+    "reviewedBy": "راجع الشرح: {{name}}"
   }
 }

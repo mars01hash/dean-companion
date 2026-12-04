@@ -4,10 +4,10 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
 import { useSurahList } from '../../core/quran/hooks';
-import { useCreateQuiz, useQuizHistory } from '../../core/quran/quizHooks';
-import { MAX_QUIZ_AYAHS } from '../../core/quran/quizTypes';
+import { useCreateQuiz, useDefaultQuizLanguage, useQuizHistory } from '../../core/quran/quizHooks';
+import { MAX_QUIZ_AYAHS, QUIZ_LANGUAGES, type QuizLanguage } from '../../core/quran/quizTypes';
 import { useAppTheme } from '../../core/theme/useAppTheme';
-import { AppText, Button, Card, EmptyState, ErrorState, FormError, LoadingState, Screen, ScreenHeader, Stepper } from '../../core/ui';
+import { AppText, Button, Card, Chip, ChipRow, EmptyState, ErrorState, FormError, LoadingState, Screen, ScreenHeader, Stepper } from '../../core/ui';
 
 /** Choose an exact range (1–10 ayahs of one surah) and start a quiz on it. */
 export function QuizSetupScreen() {
@@ -20,6 +20,9 @@ export function QuizSetupScreen() {
   const count = surah?.ayahCount ?? 1;
   const initialFrom = Math.min(Math.max(Number(params.from ?? '1') || 1, 1), count);
   const [range, setRange] = useState<{ from: number; to: number } | null>(null);
+  const defaultLanguage = useDefaultQuizLanguage();
+  const [chosenLanguage, setLanguage] = useState<QuizLanguage | null>(null);
+  const language = chosenLanguage ?? defaultLanguage;
   const from = range?.from ?? initialFrom;
   const to = range?.to ?? Math.min(initialFrom + 4, count);
 
@@ -64,6 +67,19 @@ export function QuizSetupScreen() {
           {`${surah.number}:${from}–${to}`}
         </AppText>
       </Card>
+      <Card>
+        <AppText variant="label" tone="muted">
+          {t('quiz.language')}
+        </AppText>
+        <ChipRow label={t('quiz.language')}>
+          {QUIZ_LANGUAGES.map((l) => (
+            <Chip key={l} testID={`quiz-language-${l}`} label={l === 'bn' ? 'বাংলা' : 'English'} selected={language === l} onPress={() => setLanguage(l)} />
+          ))}
+        </ChipRow>
+        <AppText variant="caption" tone="muted">
+          {t('quiz.languageHint')}
+        </AppText>
+      </Card>
       <FormError message={create.isError ? t('quiz.startError') : null} />
       <Button
         testID="quiz-start"
@@ -72,7 +88,7 @@ export function QuizSetupScreen() {
         busy={create.isPending}
         onPress={() =>
           create.mutate(
-            { surah: surah.number, fromAyah: from, toAyah: to },
+            { surah: surah.number, fromAyah: from, toAyah: to, language },
             { onSuccess: (quiz) => router.replace({ pathname: '/quiz/[id]', params: { id: quiz.id } }) },
           )
         }

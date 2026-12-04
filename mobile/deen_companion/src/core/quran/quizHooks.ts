@@ -1,14 +1,22 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { taskKeys } from '../tasks/hooks';
-import { quranKeys } from './hooks';
+import { quranKeys, useTranslationLanguages } from './hooks';
 import { quizApi } from './quizApi';
-import type { CreateQuizInput, Quiz, SelfAssessment, SubmittedAnswer } from './quizTypes';
+import { QUIZ_LANGUAGES, type CreateQuizInput, type Quiz, type QuizLanguage, type SelfAssessment, type SubmittedAnswer } from './quizTypes';
 
 export const quizKeys = {
   quiz: (id: string) => ['quran', 'quiz', id] as const,
   list: ['quran', 'quizzes'] as const,
 };
+
+const isQuizLanguage = (l: string): l is QuizLanguage => (QUIZ_LANGUAGES as readonly string[]).includes(l);
+
+/** Default quiz language: the reader's first chosen translation, else the UI language (English for an Arabic UI). */
+export function useDefaultQuizLanguage(): QuizLanguage {
+  const languages = useTranslationLanguages();
+  return languages.find(isQuizLanguage) ?? 'en';
+}
 
 export function useQuiz(id: string) {
   return useQuery({ queryKey: quizKeys.quiz(id), queryFn: () => quizApi.get(id) });
