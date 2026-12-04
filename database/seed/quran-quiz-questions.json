@@ -1,0 +1,4 @@
+{
+  "$comment": "Reviewed Quran quiz question bank (plan Phase 7, D-062). Each question refers to an exact surah/ayah range and is only served when status is Approved AND reviewedBy names a qualified reviewer. Main-lesson questions (interpretation) can only come from here. Empty until a qualified reviewer is named (open question Q3); never add unreviewed religious content as Approved. Shape: { key, version, type (MultipleChoice|ShortAnswer|MeaningComprehension|MainLesson|PracticalReflection), status (Draft|Approved|Retired), reviewedBy, reviewNote, surah, ayahFrom, ayahTo, language, prompt, referenceAnswer, options: [{ text, correct }] }. A new version replaces the previous one (the old version is retired, never edited).",
+  "questions": []
+}

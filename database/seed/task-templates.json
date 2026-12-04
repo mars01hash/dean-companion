@@ -1,0 +1,469 @@
+{
+  "$comment": "Deen Companion daily task templates. Loaded and upserted at API start-up (by key; only a higher version replaces a template). Only reviewStatus=Approved templates are assigned. contentKind=Religious templates additionally need a named qualified reviewer (reviewedBy) before they can be approved (D-048). 'Generic baseline' templates contain no religious text, no claims about reward and no rulings; they were written by the development assistant and are NOT scholar-reviewed. Bangla/Arabic text needs native-speaker review. Durations are in minutes.",
+  "templates": [
+    {
+      "key": "salah.record-prayers",
+      "version": 1,
+      "category": "Salah",
+      "taskType": "Action",
+      "completionMethod": "SelfReported",
+      "durationMinutes": 2,
+      "difficulty": "Easy",
+      "scheduledWindow": "Evening",
+      "contentReference": "app:prayer",
+      "contentKind": "Generic",
+      "reviewStatus": "Approved",
+      "reviewedBy": null,
+      "reviewNote": "Generic baseline: points to the app's private prayer record; no religious text or claims.",
+      "translations": {
+        "en": {
+          "title": "Record today's prayers",
+          "instructions": "Open the Salah screen and mark today's prayers. It is a private record, just for you."
+        },
+        "bn": {
+          "title": "আজকের নামাজ লিখে রাখুন",
+          "instructions": "সালাত স্ক্রিন খুলে আজকের নামাজগুলো চিহ্নিত করুন। এটি শুধু আপনার নিজের জন্য একটি ব্যক্তিগত হিসাব।"
+        },
+        "ar": {
+          "title": "سجّل صلوات اليوم",
+          "instructions": "افتح شاشة الصلاة وحدّد صلوات اليوم. إنه سجلّ خاص بك وحدك."
+        }
+      }
+    },
+    {
+      "key": "reflection.gratitude",
+      "version": 1,
+      "category": "Reflection",
+      "taskType": "Reflection",
+      "completionMethod": "SelfReported",
+      "durationMinutes": 3,
+      "difficulty": "Easy",
+      "scheduledWindow": "Anytime",
+      "contentReference": null,
+      "contentKind": "Generic",
+      "reviewStatus": "Approved",
+      "reviewedBy": null,
+      "reviewNote": "Generic baseline: no religious text or claims.",
+      "translations": {
+        "en": {
+          "title": "One thing you're grateful for",
+          "instructions": "Write down or think of one thing you are grateful for today."
+        },
+        "bn": {
+          "title": "কৃতজ্ঞতার একটি বিষয়",
+          "instructions": "আজ আপনি যে একটি বিষয়ের জন্য কৃতজ্ঞ, তা লিখে রাখুন বা ভাবুন।"
+        },
+        "ar": {
+          "title": "شيء تشعر بالامتنان له",
+          "instructions": "اكتب أو تأمّل شيئًا واحدًا تشعر بالامتنان له اليوم."
+        }
+      }
+    },
+    {
+      "key": "reflection.tomorrow-step",
+      "version": 1,
+      "category": "Reflection",
+      "taskType": "Reflection",
+      "completionMethod": "SelfReported",
+      "durationMinutes": 3,
+      "difficulty": "Easy",
+      "scheduledWindow": "Evening",
+      "contentReference": null,
+      "contentKind": "Generic",
+      "reviewStatus": "Approved",
+      "reviewedBy": null,
+      "reviewNote": "Generic baseline: no religious text or claims.",
+      "translations": {
+        "en": {
+          "title": "One small step for tomorrow",
+          "instructions": "Think of one small, kind thing you would like to do tomorrow."
+        },
+        "bn": {
+          "title": "আগামীকালের একটি ছোট পদক্ষেপ",
+          "instructions": "আগামীকাল করতে চান এমন একটি ছোট, ভালো কাজের কথা ভাবুন।"
+        },
+        "ar": {
+          "title": "خطوة صغيرة للغد",
+          "instructions": "فكّر في عمل صغير وطيّب تودّ القيام به غدًا."
+        }
+      }
+    },
+    {
+      "key": "reflection.day-review",
+      "version": 1,
+      "category": "Reflection",
+      "taskType": "Reflection",
+      "completionMethod": "SelfReported",
+      "durationMinutes": 5,
+      "difficulty": "Easy",
+      "scheduledWindow": "Evening",
+      "contentReference": null,
+      "contentKind": "Generic",
+      "reviewStatus": "Approved",
+      "reviewedBy": null,
+      "reviewNote": "Generic baseline: no religious text or claims.",
+      "translations": {
+        "en": {
+          "title": "Look back on your day",
+          "instructions": "Before you sleep, think about one good moment from today."
+        },
+        "bn": {
+          "title": "দিনটির দিকে ফিরে তাকান",
+          "instructions": "ঘুমানোর আগে আজকের একটি ভালো মুহূর্তের কথা ভাবুন।"
+        },
+        "ar": {
+          "title": "تأمّل يومك",
+          "instructions": "قبل النوم، تذكّر لحظة طيبة واحدة من يومك."
+        }
+      }
+    },
+    {
+      "key": "character.kind-word",
+      "version": 1,
+      "category": "Character",
+      "taskType": "Action",
+      "completionMethod": "SelfReported",
+      "durationMinutes": 2,
+      "difficulty": "Easy",
+      "scheduledWindow": "Anytime",
+      "contentReference": null,
+      "contentKind": "Generic",
+      "reviewStatus": "Approved",
+      "reviewedBy": null,
+      "reviewNote": "Generic baseline: no religious text or claims.",
+      "translations": {
+        "en": {
+          "title": "A kind word",
+          "instructions": "Say something kind or encouraging to someone today."
+        },
+        "bn": {
+          "title": "একটি সুন্দর কথা",
+          "instructions": "আজ কাউকে একটি সুন্দর বা উৎসাহের কথা বলুন।"
+        },
+        "ar": {
+          "title": "كلمة طيبة",
+          "instructions": "قل لأحدهم كلمة طيبة أو مشجّعة اليوم."
+        }
+      }
+    },
+    {
+      "key": "character.pause-before-reacting",
+      "version": 1,
+      "category": "Character",
+      "taskType": "Action",
+      "completionMethod": "SelfReported",
+      "durationMinutes": 2,
+      "difficulty": "Moderate",
+      "scheduledWindow": "Anytime",
+      "contentReference": null,
+      "contentKind": "Generic",
+      "reviewStatus": "Approved",
+      "reviewedBy": null,
+      "reviewNote": "Generic baseline: no religious text or claims.",
+      "translations": {
+        "en": {
+          "title": "Pause before reacting",
+          "instructions": "When something annoys you today, take one slow breath before you respond."
+        },
+        "bn": {
+          "title": "প্রতিক্রিয়ার আগে একটু থামুন",
+          "instructions": "আজ কিছু বিরক্ত করলে উত্তর দেওয়ার আগে একবার ধীরে শ্বাস নিন।"
+        },
+        "ar": {
+          "title": "توقّف قبل أن تردّ",
+          "instructions": "إذا أزعجك شيء اليوم، خذ نفسًا هادئًا واحدًا قبل أن تردّ."
+        }
+      }
+    },
+    {
+      "key": "character.quiet-minutes",
+      "version": 1,
+      "category": "Character",
+      "taskType": "Action",
+      "completionMethod": "SelfReported",
+      "durationMinutes": 5,
+      "difficulty": "Easy",
+      "scheduledWindow": "Anytime",
+      "contentReference": null,
+      "contentKind": "Generic",
+      "reviewStatus": "Approved",
+      "reviewedBy": null,
+      "reviewNote": "Generic baseline: no religious text or claims.",
+      "translations": {
+        "en": {
+          "title": "Five quiet minutes",
+          "instructions": "Spend five minutes without your phone, sitting quietly."
+        },
+        "bn": {
+          "title": "পাঁচ মিনিট নীরবতা",
+          "instructions": "ফোন ছাড়া পাঁচ মিনিট চুপচাপ বসে থাকুন।"
+        },
+        "ar": {
+          "title": "خمس دقائق من الهدوء",
+          "instructions": "اقضِ خمس دقائق بعيدًا عن هاتفك، جالسًا في هدوء."
+        }
+      }
+    },
+    {
+      "key": "family.check-in",
+      "version": 1,
+      "category": "Family",
+      "taskType": "Action",
+      "completionMethod": "SelfReported",
+      "durationMinutes": 5,
+      "difficulty": "Easy",
+      "scheduledWindow": "Anytime",
+      "contentReference": null,
+      "contentKind": "Generic",
+      "reviewStatus": "Approved",
+      "reviewedBy": null,
+      "reviewNote": "Generic baseline: no religious text or claims.",
+      "translations": {
+        "en": {
+          "title": "Check in with family",
+          "instructions": "Call or message a family member and ask how they are."
+        },
+        "bn": {
+          "title": "পরিবারের খোঁজ নিন",
+          "instructions": "পরিবারের কাউকে ফোন বা মেসেজ করে জিজ্ঞেস করুন তিনি কেমন আছেন।"
+        },
+        "ar": {
+          "title": "اطمئن على أهلك",
+          "instructions": "اتصل بأحد أفراد عائلتك أو راسله واسأله عن حاله."
+        }
+      }
+    },
+    {
+      "key": "family.help-at-home",
+      "version": 1,
+      "category": "Family",
+      "taskType": "Action",
+      "completionMethod": "SelfReported",
+      "durationMinutes": 10,
+      "difficulty": "Easy",
+      "scheduledWindow": "Anytime",
+      "contentReference": null,
+      "contentKind": "Generic",
+      "reviewStatus": "Approved",
+      "reviewedBy": null,
+      "reviewNote": "Generic baseline: no religious text or claims.",
+      "translations": {
+        "en": {
+          "title": "Help at home",
+          "instructions": "Help with one household task without being asked."
+        },
+        "bn": {
+          "title": "ঘরের কাজে সাহায্য",
+          "instructions": "কেউ না বলতেই ঘরের একটি কাজে সাহায্য করুন।"
+        },
+        "ar": {
+          "title": "ساعد في البيت",
+          "instructions": "ساعد في عمل منزلي واحد دون أن يُطلب منك."
+        }
+      }
+    },
+    {
+      "key": "family.shared-meal",
+      "version": 1,
+      "category": "Family",
+      "taskType": "Action",
+      "completionMethod": "SelfReported",
+      "durationMinutes": 15,
+      "difficulty": "Moderate",
+      "scheduledWindow": "Evening",
+      "contentReference": null,
+      "contentKind": "Generic",
+      "reviewStatus": "Approved",
+      "reviewedBy": null,
+      "reviewNote": "Generic baseline: no religious text or claims.",
+      "translations": {
+        "en": {
+          "title": "Share a meal",
+          "instructions": "Share a meal or a cup of tea with family, with phones put away."
+        },
+        "bn": {
+          "title": "একসাথে খাওয়া",
+          "instructions": "ফোন সরিয়ে রেখে পরিবারের সাথে একসাথে খাবার বা চা খান।"
+        },
+        "ar": {
+          "title": "شاركهم وجبة",
+          "instructions": "شارك عائلتك وجبة أو كوب شاي، مع إبعاد الهواتف."
+        }
+      }
+    },
+    {
+      "key": "knowledge.trusted-learning",
+      "version": 1,
+      "category": "IslamicKnowledge",
+      "taskType": "Reading",
+      "completionMethod": "SelfReported",
+      "durationMinutes": 10,
+      "difficulty": "Moderate",
+      "scheduledWindow": "Anytime",
+      "contentReference": null,
+      "contentKind": "Generic",
+      "reviewStatus": "Approved",
+      "reviewedBy": null,
+      "reviewNote": "Generic baseline: suggests learning from a source the user already trusts; contains no religious text, claims or rulings.",
+      "translations": {
+        "en": {
+          "title": "Learn from a trusted source",
+          "instructions": "Spend ten minutes learning from a teacher, class or book that you trust."
+        },
+        "bn": {
+          "title": "বিশ্বস্ত উৎস থেকে শিখুন",
+          "instructions": "আপনার আস্থাভাজন কোনো শিক্ষক, ক্লাস বা বই থেকে দশ মিনিট শিখুন।"
+        },
+        "ar": {
+          "title": "تعلّم من مصدر تثق به",
+          "instructions": "اقضِ عشر دقائق في التعلّم من معلّم أو درس أو كتاب تثق به."
+        }
+      }
+    },
+    {
+      "key": "quran.read-five-minutes",
+      "version": 1,
+      "category": "Quran",
+      "taskType": "Reading",
+      "completionMethod": "SelfReported",
+      "durationMinutes": 5,
+      "difficulty": "Easy",
+      "scheduledWindow": "Anytime",
+      "contentReference": null,
+      "contentKind": "Religious",
+      "reviewStatus": "Draft",
+      "reviewedBy": null,
+      "reviewNote": "Awaiting review by a qualified reviewer (open question Q3). Never assigned while Draft.",
+      "translations": {
+        "en": {
+          "title": "Read the Quran for five minutes",
+          "instructions": "Read or listen to the Quran for five minutes from a Mushaf or recitation you trust."
+        },
+        "bn": {
+          "title": "পাঁচ মিনিট কুরআন পড়ুন",
+          "instructions": "আপনার আস্থাভাজন মুসহাফ বা তিলাওয়াত থেকে পাঁচ মিনিট কুরআন পড়ুন বা শুনুন।"
+        },
+        "ar": {
+          "title": "اقرأ القرآن خمس دقائق",
+          "instructions": "اقرأ القرآن أو استمع إليه خمس دقائق من مصحف أو تلاوة تثق بها."
+        }
+      }
+    },
+    {
+      "key": "quran.read-passage-quiz",
+      "version": 1,
+      "category": "Quran",
+      "taskType": "Quiz",
+      "completionMethod": "QuizBased",
+      "durationMinutes": 10,
+      "difficulty": "Easy",
+      "scheduledWindow": "Anytime",
+      "contentReference": "quran:next-passage:5",
+      "contentKind": "Religious",
+      "reviewStatus": "Draft",
+      "reviewedBy": null,
+      "reviewNote": "Awaiting review by a qualified reviewer (open question Q3). Never assigned while Draft. The passage (up to 5 ayahs after the user's last position) is fixed when the task is assigned.",
+      "translations": {
+        "en": {
+          "title": "Read today's ayahs and take a short quiz",
+          "instructions": "Read the assigned ayahs with the approved translation, then answer a few questions. The quiz compares your choices with the approved text and translation; it does not measure how attentively you read."
+        },
+        "bn": {
+          "title": "আজকের আয়াতগুলো পড়ুন ও একটি ছোট কুইজ দিন",
+          "instructions": "নির্ধারিত আয়াতগুলো অনুমোদিত অনুবাদসহ পড়ুন, তারপর কয়েকটি প্রশ্নের উত্তর দিন। কুইজটি আপনার উত্তরকে অনুমোদিত পাঠ ও অনুবাদের সঙ্গে মেলায়; আপনি কতটা মনোযোগ দিয়ে পড়েছেন তা মাপে না।"
+        },
+        "ar": {
+          "title": "اقرأ آيات اليوم وأجب عن اختبار قصير",
+          "instructions": "اقرأ الآيات المحددة مع الترجمة المعتمدة، ثم أجب عن بضعة أسئلة. يقارن الاختبار اختياراتك بالنص والترجمة المعتمدين، ولا يقيس مدى انتباهك أثناء القراءة."
+        }
+      }
+    },
+    {
+      "key": "zikr.tasbeeh-session",
+      "version": 1,
+      "category": "Zikr",
+      "taskType": "Counter",
+      "completionMethod": "SelfReported",
+      "durationMinutes": 5,
+      "difficulty": "Easy",
+      "scheduledWindow": "Anytime",
+      "contentReference": null,
+      "contentKind": "Religious",
+      "reviewStatus": "Draft",
+      "reviewedBy": null,
+      "reviewNote": "Awaiting review (Q3); will use the Tasbeeh counter from Phase 9. Never assigned while Draft.",
+      "translations": {
+        "en": {
+          "title": "A few minutes of remembrance",
+          "instructions": "Spend a few minutes in dhikr of your choice."
+        },
+        "bn": {
+          "title": "কয়েক মিনিট যিকির",
+          "instructions": "নিজের পছন্দমতো কয়েক মিনিট যিকির করুন।"
+        },
+        "ar": {
+          "title": "دقائق من الذكر",
+          "instructions": "اقضِ بضع دقائق في الذكر الذي تختاره."
+        }
+      }
+    },
+    {
+      "key": "dua.personal",
+      "version": 1,
+      "category": "Dua",
+      "taskType": "Action",
+      "completionMethod": "SelfReported",
+      "durationMinutes": 3,
+      "difficulty": "Easy",
+      "scheduledWindow": "Anytime",
+      "contentReference": null,
+      "contentKind": "Religious",
+      "reviewStatus": "Draft",
+      "reviewedBy": null,
+      "reviewNote": "Awaiting review (Q3). Never assigned while Draft.",
+      "translations": {
+        "en": {
+          "title": "A personal dua",
+          "instructions": "Make a dua in your own words for yourself and your family."
+        },
+        "bn": {
+          "title": "একটি ব্যক্তিগত দোয়া",
+          "instructions": "নিজের ভাষায় নিজের ও পরিবারের জন্য দোয়া করুন।"
+        },
+        "ar": {
+          "title": "دعاء شخصي",
+          "instructions": "ادعُ بكلماتك لنفسك ولأهلك."
+        }
+      }
+    },
+    {
+      "key": "hadith.daily-reading",
+      "version": 1,
+      "category": "Hadith",
+      "taskType": "Reading",
+      "completionMethod": "SelfReported",
+      "durationMinutes": 5,
+      "difficulty": "Easy",
+      "scheduledWindow": "Anytime",
+      "contentReference": null,
+      "contentKind": "Religious",
+      "reviewStatus": "Draft",
+      "reviewedBy": null,
+      "reviewNote": "Awaiting review (Q3) and an approved Hadith source (Phase 8). Never assigned while Draft.",
+      "translations": {
+        "en": {
+          "title": "Read today's Hadith",
+          "instructions": "Read today's Hadith in the app and think about its meaning."
+        },
+        "bn": {
+          "title": "আজকের হাদিস পড়ুন",
+          "instructions": "অ্যাপে আজকের হাদিসটি পড়ুন এবং এর অর্থ নিয়ে ভাবুন।"
+        },
+        "ar": {
+          "title": "اقرأ حديث اليوم",
+          "instructions": "اقرأ حديث اليوم في التطبيق وتأمّل معناه."
+        }
+      }
+    }
+  ]
+}

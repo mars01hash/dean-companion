@@ -1,0 +1,35 @@
+[project]
+name = "deen-companion-ai-service"
+version = "0.1.0"
+description = "Deen Companion source-grounded AI service (FastAPI, RAG)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.165,<1",
+    "uvicorn[standard]>=0.55",
+    "pydantic>=2.14,<3",
+    "pydantic-settings>=2.16,<3",
+]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.0",
+    "pytest>=9.2",
+    "ruff>=0.6",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S", "N"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]

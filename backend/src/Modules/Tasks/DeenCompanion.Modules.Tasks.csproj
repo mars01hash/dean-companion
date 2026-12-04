@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\DeenCompanion.Application\DeenCompanion.Application.csproj" />
+    <ProjectReference Include="..\..\DeenCompanion.Infrastructure\DeenCompanion.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\DeenCompanion.Domain\DeenCompanion.Domain.csproj" />
+  </ItemGroup>
+
+  <!-- Reviewed template source of truth (database/seed), copied next to the binaries. -->
+  <ItemGroup>
+    <None Include="..\..\..\..\database\seed\task-templates.json" Link="Seed\task-templates.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="DeenCompanion.UnitTests" />
+  </ItemGroup>
+
+</Project>

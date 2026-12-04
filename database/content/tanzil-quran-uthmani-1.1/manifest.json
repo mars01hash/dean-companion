@@ -1,0 +1,24 @@
+{
+  "contentType": "QuranText",
+  "sourceKey": "tanzil.quran-uthmani",
+  "provider": "Tanzil Project",
+  "sourceName": "Tanzil Quran Text (Uthmani)",
+  "edition": "Uthmani (Madina Mushaf style), Hafs; download options: pause marks, sajdah signs, superscript alef, tatweel (site defaults)",
+  "version": "1.1",
+  "language": "ar",
+  "license": "Creative Commons Attribution 3.0; verbatim copies only, changing the text is not allowed",
+  "licenseUrl": "https://tanzil.net/docs/Text_License",
+  "attribution": "Quran text: Tanzil Project (tanzil.net), Uthmani v1.1, CC BY 3.0. Copyright (C) 2007-2026 Tanzil Project.",
+  "sourceUrl": "https://tanzil.net/",
+  "updatesUrl": "http://tanzil.net/updates/",
+  "downloadUrl": "https://tanzil.net/pub/download/index.php?marks=true&sajdah=true&alef=true&tatweel=true&quranType=uthmani&outType=xml&agree=true",
+  "referenceScheme": "surah:ayah (114 surahs, 6236 ayahs, Hafs/Kufan count)",
+  "files": {
+    "text": { "path": "quran-uthmani.xml", "format": "tanzil-xml", "sha256": "8c5aeae20363a98f6963720d29fce040ca8b56a8e75f8b564c257fce7f6d0417" },
+    "metadata": { "path": "quran-data.xml", "format": "tanzil-metadata-xml", "sha256": "8867c1d88191472adec9db694b3cd9f135b1a2ef580574d32cf888dcb22c5c7a", "sourceUrl": "https://tanzil.net/res/text/metadata/quran-data.xml", "license": "cc-by (C) 2008-2009 Tanzil.info" }
+  },
+  "reviewStatus": "Approved",
+  "approvedBy": "Project owner (source selection), 2026-12-04",
+  "approvalNote": "Selected by the owner from documented candidates; text accuracy as verified by the Tanzil Project. Not independently scholar-reviewed in this project.",
+  "downloadedAtUtc": "2026-12-04T00:00:00Z"
+}

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\DeenCompanion.Application\DeenCompanion.Application.csproj" />
+    <ProjectReference Include="..\..\DeenCompanion.Infrastructure\DeenCompanion.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\DeenCompanion.Domain\DeenCompanion.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="DeenCompanion.UnitTests" />
+  </ItemGroup>
+
+</Project>

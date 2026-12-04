@@ -1,0 +1,23 @@
+{
+  "contentType": "QuranTranslation",
+  "sourceKey": "quranenc.english_saheeh",
+  "provider": "QuranEnc.com (King Fahd Glorious Quran Printing Complex / Rowwad Translation Center platform)",
+  "sourceName": "English Translation of the meanings of the Noble Qur'an - Noor International Center",
+  "edition": "Saheeh International-style English translation issued by Noor International Center; last update 2025-06-24",
+  "version": "1.1.2",
+  "language": "en",
+  "license": "QuranEnc terms: may be re-published without modification, addition or deletion; refer clearly to the publisher and QuranEnc.com; state the version; keep the translation information; keep updated to the latest version; no inappropriate advertisements",
+  "licenseUrl": "https://quranenc.com/en/home/api/",
+  "attribution": "English translation: Noor International Center, via QuranEnc.com (version 1.1.2).",
+  "sourceUrl": "https://quranenc.com/en/browse/english_saheeh",
+  "updatesUrl": "https://quranenc.com/check/english_saheeh/v1.1.2-csv.1",
+  "downloadUrl": "https://quranenc.com/downloads/csv/english_saheeh_v1.1.2-csv.1.csv",
+  "referenceScheme": "surah:ayah (aligned to the 6236-ayah Hafs count)",
+  "files": {
+    "translation": { "path": "english_saheeh_v1.1.2-csv.1.csv", "format": "quranenc-csv", "sha256": "6029cb17db0365e93856f2fec15561db64f3609dba90e28c72358ce71cacbc5e" }
+  },
+  "reviewStatus": "Approved",
+  "approvedBy": "Project owner (source selection), 2026-12-04",
+  "approvalNote": "Selected by the owner from documented candidates. Translator-level rights beyond QuranEnc's published terms not independently confirmed.",
+  "downloadedAtUtc": "2026-12-04T00:00:00Z"
+}
